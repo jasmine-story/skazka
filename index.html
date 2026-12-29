@@ -67,21 +67,17 @@ function render(){
 }
 function finish(){
  const labels=['Цветы','Первая встреча','Ценю','Не люблю'];
- const msg='Мои ответы для тайного незнакомца ✨\n'+ans.map((a,k)=>labels[k]+': '+(a.filter(Boolean).join(', ')||'пока секрет')).join('\n');
- el('div','🪔','moon');el('h2','Спасибо, что дочитала');
- el('p','Если хочется продолжения, отправь ответы тайному незнакомцу.');
- el('pre',msg);
- const t=el('textarea');t.placeholder='Если хочешь получить ответ, оставь ник или другой контакт';t.setAttribute('aria-label','Контакт для ответа');
+ const msg=ans.map((a,k)=>labels[k]+': '+(a.filter(Boolean).join(', ')||'пока секрет')).join('\n');
+ el('div','🪔','moon');el('h2','Я рад, что у нашей сказки есть шанс');
  const st=document.createElement('p');
  const send=btn('Отправить ответы',async()=>{
   send.disabled=true;st.textContent='Отправляю…';
-  try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:KEY,subject:'Ответы на сказку',message:msg+'\nКонтакт: '+(t.value.trim()||'не оставлен')})});
-   if(!r.ok)throw 0;st.textContent='Ответы отправлены. Хорошего тебе дня!'}
-  catch(e){send.disabled=false;st.textContent='Не получилось отправить. Проверь интернет и нажми ещё раз.'}
+  try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:KEY,subject:'Ответы на сказку',message:msg})});
+   if(!r.ok)throw 0;st.textContent='Отправлено 🤍'}
+  catch(e){send.disabled=false;st.textContent='Не получилось, нажми ещё раз.'}
  },'go');
  app.append(st);
 }
-render();
 </script>
 </body>
 </html>
